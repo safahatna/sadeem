@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>أضف بكسلَك إلى خريطة العائلة</title>
+<meta name="description" content="تبنَّ بكسلًا من أول صور تلسكوب نانسي غريس رومان، وارفعه لينضم إلى خريطة بكسلات العائلة في سديم كارينا." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#150826; --bg-soft:#1f0f3d; --card:rgba(48,30,92,.48);
+    --ink:#f6f1ff; --muted:#cfc2ee; --faint:#ab99d8;
+    --violet:#a78bfa; --violet-soft:#c4a8ec; --violet-deep:#7c5cd6;
+    --accent:#cda8f7; --line:rgba(196,168,236,.28);
+    --shadow:0 24px 60px -28px rgba(0,0,0,.65);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);min-height:100svh;
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    font-size:1.125rem;line-height:1.9;
+    background:
+      radial-gradient(1100px 520px at 50% -6%, rgba(167,139,250,.42), transparent 65%),
+      radial-gradient(820px 520px at 88% 30%, rgba(124,92,214,.28), transparent 62%),
+      radial-gradient(900px 620px at 6% 70%, rgba(167,139,250,.18), transparent 62%),
+      radial-gradient(1000px 640px at 50% 104%, rgba(124,92,214,.32), transparent 66%),
+      linear-gradient(180deg,#1c0f33 0,#2c1a52 16%,#221043 45%,#1a0b36 80%,#120722 100%),
+      var(--bg);
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  }
+  #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  header,main,footer{position:relative;z-index:1}
+  a{color:var(--violet-soft)}
+  ::selection{background:rgba(167,139,250,.45);color:#fff}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .rise{animation:rise 1.1s cubic-bezier(.22,.8,.24,1) both}
+  .d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.8s}
+  @media (prefers-reduced-motion: reduce){.rise{animation:none}}
+
+  header{display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:64px 22px 10px;width:min(980px,100%);margin:0 auto}
+  .eyebrow{display:flex;align-items:center;gap:16px;color:#dccdf7;font-size:1rem;font-weight:500;
+    text-shadow:0 1px 14px rgba(28,15,51,.55)}
+  .eyebrow::before,.eyebrow::after{content:"";width:44px;height:1px;
+    background:linear-gradient(90deg,transparent,#c4a8ec,transparent)}
+  h1{font-family:"Amiri",serif;font-weight:700;
+    font-size:clamp(2.6rem,8vw,4.4rem);line-height:1.55;margin:4px 0 0;color:#fdf7ef;
+    text-shadow:0 2px 34px rgba(28,15,51,.5)}
+  h1 .accent{color:var(--accent)}
+  .sub{color:rgba(244,238,255,.92);max-width:620px;margin:10px auto 0;font-size:1.12rem;
+    text-shadow:0 1px 16px rgba(28,15,51,.6)}
+
+  main{width:min(760px,100%);margin:0 auto;padding:26px 18px 10px}
+  .alert{background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:22px 26px;text-align:center;box-shadow:var(--shadow);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .alert p{margin:0;color:var(--muted)}
+  .alert b{color:var(--ink)}
+  .nasa-btn{display:inline-block;margin-top:14px;background:transparent;color:var(--accent);
+    border:1px solid var(--violet);border-radius:999px;padding:8px 30px;font-size:1.05rem;
+    font-weight:600;text-decoration:none;transition:all .3s ease}
+  .nasa-btn:hover{background:rgba(167,139,250,.18);color:var(--ink)}
+
+  .form-card{margin-top:26px;background:rgba(30,10,56,.72);border:1px solid var(--line);
+    border-radius:28px;overflow:hidden;box-shadow:var(--shadow),0 0 70px -18px rgba(167,139,250,.45);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .form-card iframe{display:block;width:100%;border:0;background:transparent;min-height:560px}
+  .fallback{text-align:center;color:var(--faint);font-size:.95rem;margin:16px auto 0}
+  footer{text-align:center;padding:54px 22px 60px;color:var(--faint);font-size:.95rem}
+  .foot-pixel{width:16px;height:16px;border-radius:4px;background:#a78bfa;border:2px solid #fff;
+    margin:0 auto 18px;animation:glow 3.2s ease-in-out infinite}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 4px rgba(167,139,250,.35),0 0 18px 2px rgba(167,139,250,.5)}
+    50%{box-shadow:0 0 0 7px rgba(167,139,250,.18),0 0 30px 6px rgba(167,139,250,.75)}}
+  @media (prefers-reduced-motion: reduce){.foot-pixel{animation:none}}
+  footer a{margin:0 8px}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<header>
+  <div class="eyebrow rise">خريطة بكسلات العائلة · سديم كارينا</div>
+  <h1 class="rise d1">أضف بكسلَك إلى <span class="accent">خريطة العائلة</span></h1>
+  <p class="sub rise d2">كل بكسل جديد من العائلة ينضم إلى الخريطة، وتُسوّى لصاحبه صفحة خاصة مثل صفحتي محمد رضا وعلي.</p>
+</header>
+
+<main>
+  <div class="alert rise d3">
+    <p><b>تنبيه:</b> لازم أولًا تدخل موقع NASA وتتبنى بكسلَك وتحصل على شهادتك، وبعدها ارجع هنا وارفع صورة الشهادة في النموذج تحت.</p>
+    <a class="nasa-btn" href="https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/" target="_blank" rel="noopener">تبنَّ بكسلَك من موقع NASA</a>
+  </div>
+
+  <div class="form-card rise d4">
+    <iframe data-tally-src="https://tally.so/embed/RWzvA9?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+      loading="lazy" width="100%" height="560" frameborder="0" marginheight="0" marginwidth="0"
+      title="نموذج أضف بكسلَك إلى خريطة العائلة"></iframe>
+  </div>
+  <p class="fallback">ما ظهر النموذج؟ <a href="https://tally.so/r/RWzvA9" target="_blank" rel="noopener">افتحه مباشرة</a></p>
+</main>
+
+<footer>
+  <div class="foot-pixel" aria-hidden="true"></div>
+  <div>
+    <a href="../mohammed-roman-pixel/">بكسل محمد رضا</a> ·
+    <a href="../ali-roman-pixel/">بكسل علي</a>
+  </div>
+</footer>
+
+<script async src="https://tally.so/widgets/embed.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* violet-sky stars, a few slow meteors, and soft drifting dust */
+  var cv = document.getElementById('dust');
+  if (cv && !reduced) {
+    var ctx = cv.getContext('2d'), motes = [], stars = [], meteors = [], W, H;
+    var colors = ['167,139,250','196,168,236','216,180,254'];
+    var nextMeteor = performance.now() + 1400;
+    function size(){
+      W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
+      motes = []; stars = [];
+      var n = Math.min(42, Math.floor(W*H/42000));
+      for (var i=0;i<n;i++) motes.push({
+        x:Math.random()*W, y:Math.random()*H,
+        r:1.4+Math.random()*2.6,
+        vy:.12+Math.random()*.3,
+        sway:Math.random()*Math.PI*2,
+        ss:.3+Math.random()*.7,
+        c:colors[i%colors.length],
+        a:.16+Math.random()*.3
+      });
+      var sn = Math.min(150, Math.floor(W*H/9000));
+      for (var j=0;j<sn;j++) stars.push({
+        x:Math.random()*W,
+        y:Math.pow(Math.random(),1.35)*H*.82,
+        r:.6+Math.random()*1.5,
+        ph:Math.random()*Math.PI*2,
+        sp:.4+Math.random()*1.1,
+        warm:Math.random()<.22
+      });
+    }
+    function spawnMeteor(now){
+      var dir = Math.random()<.5 ? 1 : -1;
+      var speed = 5.2 + Math.random()*2.6;
+      var ang = (24 + Math.random()*14) * Math.PI/180;
+      meteors.push({
+        x: dir>0 ? Math.random()*W*.55 : W*.45 + Math.random()*W*.55,
+        y: Math.random()*H*.38,
+        vx: Math.cos(ang)*speed*dir,
+        vy: Math.sin(ang)*speed,
+        len: 130 + Math.random()*110,
+        born: now,
+        life: 1150 + Math.random()*450
+      });
+      nextMeteor = now + 3800 + Math.random()*4600;
+    }
+    size(); window.addEventListener('resize', size);
+    var last = performance.now();
+    (function tick(t){
+      var dt = Math.min(50, t - last); last = t;
+      var step = dt/16.7;
+      ctx.clearRect(0,0,W,H);
+
+      var sky = Math.max(.36, 1 - window.scrollY/(H*.92));
+      stars.forEach(function(s){
+        var tw = .55 + .45*Math.sin(t*.001*s.sp + s.ph);
+        ctx.globalAlpha = sky * tw * .9;
+        ctx.fillStyle = s.warm ? '#ffe9d2' : '#efe8ff';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        ctx.fill();
+      });
+
+      if (t >= nextMeteor && meteors.length < 2) spawnMeteor(t);
+      meteors = meteors.filter(function(m){ return t - m.born < m.life; });
+      meteors.forEach(function(m){
+        m.x += m.vx*step; m.y += m.vy*step;
+        var p = (t - m.born)/m.life;
+        var fade = Math.sin(Math.min(1,p)*Math.PI);
+        var mag = Math.hypot(m.vx, m.vy);
+        var tx = m.x - m.vx/mag*m.len, ty = m.y - m.vy/mag*m.len;
+        var grad = ctx.createLinearGradient(tx, ty, m.x, m.y);
+        grad.addColorStop(0, 'rgba(167,139,250,0)');
+        grad.addColorStop(.65, 'rgba(167,139,250,' + (.55*fade) + ')');
+        grad.addColorStop(1, 'rgba(255,250,255,' + (.95*fade) + ')');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(m.x, m.y);
+        ctx.stroke();
+        ctx.globalAlpha = .9*fade;
+        ctx.fillStyle = '#fffaf2';
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 2.4, 0, Math.PI*2);
+        ctx.fill();
+      });
+
+      motes.forEach(function(m){
+        m.y += m.vy*step;
+        m.sway += .008*m.ss*step;
+        if (m.y > H+8) { m.y = -8; m.x = Math.random()*W; }
+        var x = m.x + Math.sin(m.sway)*16;
+        ctx.globalAlpha = m.a * (0.7 + 0.3*Math.sin(t*.001*m.ss + m.sway));
+        ctx.fillStyle = 'rgb(' + m.c + ')';
+        ctx.beginPath();
+        ctx.ellipse(x, m.y, m.r, m.r*.68, m.sway, 0, Math.PI*2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    })(performance.now());
+  }
+})();
+</script>
+</body>
+</html>
