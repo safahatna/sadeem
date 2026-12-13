@@ -253,9 +253,11 @@
       <div class="cross v" id="crossV"></div>
       <div class="marker" id="ownMarker" aria-hidden="true"><span class="ring"></span><span class="core"></span></div>
       <div class="marker-tag" id="ownTag">هنا يسكن بكسل محمد رضا</div>
-      <svg class="brother-line" id="brotherLine" viewBox="0 0 100 62.1" preserveAspectRatio="none" aria-hidden="true"><line id="brotherLineEl" x1="22.5679" y1="22.8438" x2="20.1204" y2="39.0881" /></svg>
-      <div class="brother-marker" id="brotherMarker" style="left:20.1204%;top:62.9374%" aria-hidden="true"><span class="core" style="background:#A79A79"></span></div>
-      <div class="brother-tag" id="brotherTag" style="left:20.1204%;top:62.9374%">بكسل علي</div>
+      <svg class="brother-line" viewBox="0 0 100 62.1" preserveAspectRatio="none" aria-hidden="true"><line class="brother-line-el" x1="22.5679" y1="22.8432" x2="20.1204" y2="39.0841" /><line class="brother-line-el" x1="22.5679" y1="22.8432" x2="48.3538" y2="29.5612" /></svg>
+      <div class="brother-marker" style="left:20.1204%;top:62.9374%" aria-hidden="true"><span class="core" style="background:#A79A79"></span></div>
+      <div class="brother-tag" style="left:20.1204%;top:62.9374%">بكسل علي</div>
+      <div class="brother-marker" style="left:48.3538%;top:47.6026%" aria-hidden="true"><span class="core" style="background:#6C84A4"></span></div>
+      <div class="brother-tag" style="left:48.3538%;top:47.6026%">بكسل Bayabi .One</div>
       </div>
     </div>
     <div class="frame-bar">
@@ -322,6 +324,16 @@
             <div>لونه <b>Rosy Brown</b> <span class="mono">#A79A79</span></div>
           </div>
           <a class="brothers-link" href="../ali-roman-pixel/">زيارة صفحة بكسل علي</a>
+        </li>
+        <!-- عضو: Bayabi .One -->
+        <li class="family-member" data-member="bayabi-one-roman-pixel">
+          <span class="member-swatch" style="background:#6C84A4" aria-hidden="true"></span>
+          <div class="member-name">بكسل Bayabi .One</div>
+          <div class="member-meta">
+            <div>الإحداثيات <b class="mono">[22088, 13522]</b></div>
+            <div>لونه <b>Light Slate-gray</b> <span class="mono">#6C84A4</span></div>
+          </div>
+          <a class="brothers-link" href="../bayabi-one-roman-pixel/">زيارة صفحة بكسل Bayabi .One</a>
         </li>
       </ul>
       <div class="family-distance">
@@ -402,16 +414,16 @@
      their pixels; --inv counter-scales their size only. */
   var wrap = document.getElementById('zoomwrap');
   var btns = document.querySelectorAll('.zbtn');
-  var broLineEl = document.getElementById('brotherLineEl');
+  var broLineEls = document.querySelectorAll('.brother-line line');
   var current = 1, raf = null;
   function apply(scale){
     current = scale;
     wrap.style.transform = 'scale(' + scale + ')';
     wrap.style.setProperty('--inv', 1 / scale);
-    if (broLineEl){
-      broLineEl.style.strokeWidth = (0.35 / scale) + 'px';
-      broLineEl.style.strokeDasharray = (1.6 / scale) + 'px ' + (1.4 / scale) + 'px';
-    }
+    broLineEls.forEach(function(el){
+      el.style.strokeWidth = (0.35 / scale) + 'px';
+      el.style.strokeDasharray = (1.6 / scale) + 'px ' + (1.4 / scale) + 'px';
+    });
   }
   function bezier(t){ /* cubic-bezier(.22,.8,.24,1) */
     var x1=.22,y1=.8,x2=.24,y2=1,u=t,i,x,dx;
