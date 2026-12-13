@@ -174,7 +174,9 @@
 
 
   /* ---------- family map ---------- */
-  .family-intro{color:var(--muted);margin:0 auto 22px;max-width:600px}
+  .family-intro{color:var(--muted);margin:0 auto;max-width:600px}
+  .family-join{margin:24px auto 30px}
+  .family-registered{color:var(--muted);margin:0 auto 18px;max-width:600px}
   .family-members{list-style:none;margin:0;padding:0;display:grid;
     grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;text-align:center}
   .family-member{background:rgba(21,8,38,.35);border:1px solid var(--line);
@@ -192,18 +194,17 @@
   .family-member .brothers-link{margin-top:14px}
   .family-distance{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
   .family-distance p{color:var(--muted);margin:0 auto 4px;max-width:600px}
-
-  .brothers-card .join-btn{margin-top:26px;padding:16px 52px;font-size:1.35rem;font-weight:700;
+  .brothers-card .join-btn{margin:0;padding:16px 52px;font-size:1.35rem;font-weight:700;
     background:linear-gradient(135deg,var(--violet-deep),#9d6bf5);color:#fff;
     border:1px solid var(--violet);animation:join-glow 2.6s ease-in-out infinite}
   .brothers-card .join-btn:hover{background:linear-gradient(135deg,#8a68e0,#b18cff);color:#fff}
+  .brothers-card .join-note{margin:24px auto 0}
   @keyframes join-glow{
     0%,100%{box-shadow:0 0 18px 2px rgba(167,139,250,.45),0 10px 30px -12px rgba(124,92,214,.8)}
     50%{box-shadow:0 0 34px 8px rgba(167,139,250,.75),0 10px 34px -10px rgba(124,92,214,.95)}}
   @media (prefers-reduced-motion:reduce){
     .brothers-card .join-btn{animation:none;
       box-shadow:0 0 24px 4px rgba(167,139,250,.55)}}
-
   /* ---------- join the family map ---------- */
   .join-btn{display:inline-block;margin-top:14px;background:transparent;color:var(--accent);
     border:1px solid var(--violet);border-radius:999px;padding:8px 30px;font-size:1.05rem;
@@ -296,7 +297,12 @@
     <h2 id="family-h">خريطة العائلة</h2>
     <div class="rule"></div>
     <div class="brothers-card">
-      <p class="family-intro">كل فرد من العائلة يتبنى بكسلًا من صورة سديم كارينا ينضم إلى هذه الخريطة، وتُسوّى له صفحة خاصة به. المسجّلون حتى الآن:</p>
+      <p class="family-intro">كل فرد من العائلة يتبنى بكسلًا من صورة سديم كارينا ينضم إلى هذه الخريطة، وتُسوّى له صفحة خاصة به.</p>
+      <div class="family-join">
+        <a class="join-btn" href="../family-pixel-form/">أضف بكسلَك إلى خريطتنا</a>
+        <p class="join-note">كل بكسل جديد من العائلة ينضم إلى الخريطة، وتُسوّى لصاحبه صفحة خاصة مثل صفحتي محمد رضا وعلي.</p>
+      </div>
+      <p class="family-registered">المسجّلون حتى الآن:</p>
       <!-- أعضاء خريطة العائلة: لإضافة عضو جديد انسخ بطاقة عضو وعدّل الاسم واللون والإحداثيات والرابط -->
       <ul class="family-members">
         <!-- عضو: محمد رضا -->
@@ -330,8 +336,6 @@
           <span>نحو <b class="mono">14%</b> من قطر الصورة الكاملة</span>
         </div>
       </div>
-      <a class="join-btn" href="../family-pixel-form/">أضف بكسلَك إلى خريطتنا</a>
-      <p class="join-note">كل بكسل جديد من العائلة ينضم إلى الخريطة، وتُسوّى لصاحبه صفحة خاصة مثل صفحتي محمد رضا وعلي.</p>
     </div>
   </section>
 
